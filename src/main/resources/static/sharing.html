@@ -1,0 +1,1062 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>传感器产品展示 | 高精度工业传感器解决方案</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a5fb4;
+            --primary-dark: #0d4a9c;
+            --primary-light: #3584e4;
+            --secondary-color: #26a269;
+            --secondary-dark: #1e8a50;
+            --accent-color: #8a2be2;
+            --dark-color: #1e1e1e;
+            --dark-gray: #2d3748;
+            --medium-gray: #4a5568;
+            --light-gray: #718096;
+            --light-color: #f8f9fa;
+            --border-color: #e2e8f0;
+            --card-bg: #ffffff;
+
+            --gradient-primary: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary-color) 0%, #33d17a 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent-color) 0%, #9370db 100%);
+
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.16);
+            --shadow-xl: 0 12px 48px rgba(0, 0, 0, 0.2);
+
+            --border-radius: 16px;
+            --border-radius-sm: 8px;
+            --border-radius-lg: 24px;
+
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #f7fafc;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ====== 头部导航栏 ====== */
+        .product-header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .product-header .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .product-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-header p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.95;
+        }
+
+        /* ====== 产品分类导航 ====== */
+        .category-nav {
+            background: white;
+            padding: 24px 0;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .category-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .category-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .category-title i {
+            color: var(--primary-color);
+            font-size: 1.6rem;
+        }
+
+        .category-filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 10px 24px;
+            background: var(--light-color);
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--medium-gray);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .category-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .category-btn.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+            box-shadow: var(--shadow-md);
+        }
+
+        .category-btn.active i {
+            color: white;
+        }
+
+        .category-btn i {
+            font-size: 1.1rem;
+        }
+
+        /* ====== 搜索和排序 ====== */
+        .product-controls {
+            background: white;
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .controls-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            padding: 8px 20px;
+            width: 100%;
+            max-width: 400px;
+            transition: var(--transition);
+        }
+
+        .search-box:focus-within {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(26, 95, 180, 0.1);
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            padding: 12px;
+            font-size: 1rem;
+            width: 100%;
+            background: transparent;
+        }
+
+        .search-box button {
+            background: none;
+            border: none;
+            color: var(--light-gray);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-box button:hover {
+            color: var(--primary-color);
+        }
+
+        .sort-options {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .sort-label {
+            font-weight: 600;
+            color: var(--medium-gray);
+        }
+
+        .sort-select {
+            padding: 12px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
+            background: white;
+            color: var(--dark-color);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .sort-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* ====== 产品网格 ====== */
+        .product-showcase {
+            padding: 60px 0;
+            background: #f7fafc;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-light);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            z-index: 2;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-badge.new {
+            background: var(--gradient-secondary);
+            color: white;
+        }
+
+        .product-badge.featured {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .product-badge.hot {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            color: white;
+        }
+
+        .product-image {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-type {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 6px 12px;
+            border-radius: var(--border-radius-sm);
+            font-size: 0.85rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .product-content {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .product-description {
+            color: var(--medium-gray);
+            margin-bottom: 20px;
+            line-height: 1.5;
+            flex: 1;
+            font-size: 0.95rem;
+        }
+
+        .product-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .spec-item {
+            background: var(--light-color);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .spec-item i {
+            color: var(--primary-color);
+            font-size: 0.8rem;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .product-price .unit {
+            font-size: 0.9rem;
+            color: var(--light-gray);
+            font-weight: 500;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-view {
+            padding: 10px 20px;
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: var(--border-radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-view:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-quote {
+            padding: 10px 20px;
+            background: var(--gradient-secondary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-quote:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ====== 模态框样式 ====== */
+        .product-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .product-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 1000px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s ease;
+            box-shadow: var(--shadow-xl);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 30px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to right, #f8fafc, #f1f5f9);
+        }
+
+        .modal-header h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--dark-color);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--medium-gray);
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: rgba(0, 0, 0, 0.1);
+            color: var(--dark-color);
+        }
+
+        .modal-body {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .modal-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            height: 350px;
+        }
+
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-details h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .modal-specs {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .modal-specs li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .modal-specs li:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            font-weight: 600;
+            color: var(--medium-gray);
+        }
+
+        .spec-value {
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        /* ====== 页脚 ====== */
+        .product-footer-section {
+            background: var(--gradient-dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* ====== 响应式设计 ====== */
+        @media (max-width: 992px) {
+            .product-header h1 {
+                font-size: 2.8rem;
+            }
+
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-image {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .product-header {
+                padding: 60px 0 40px;
+            }
+
+            .product-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .product-header p {
+                font-size: 1.1rem;
+            }
+
+            .category-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .category-filters {
+                width: 100%;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+
+            .controls-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                max-width: 100%;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 10px;
+            }
+
+            .modal-header, .modal-body {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-header h1 {
+                font-size: 1.9rem;
+            }
+
+            .product-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-view, .btn-quote {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* ====== 动画效果 ====== */
+        .product-card {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .product-card:nth-child(5) { animation-delay: 0.5s; }
+        .product-card:nth-child(6) { animation-delay: 0.6s; }
+        .product-card:nth-child(7) { animation-delay: 0.7s; }
+        .product-card:nth-child(8) { animation-delay: 0.8s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ====== 滚动条美化 ====== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light-color);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+<!-- ====== 产品展示头部 ====== -->
+<header class="product-header">
+    <div class="container">
+        <h1>高精度传感器产品展示</h1>
+        <p>探索我们专业的工业传感器解决方案，涵盖温度、压力、湿度、位移、光学等各类传感器产品，为智能制造提供精准测量</p>
+    </div>
+</header>
+
+<!-- ====== 产品分类导航 ====== -->
+<nav class="category-nav">
+    <div class="container category-container">
+        <div class="category-title">
+            <i class="fas fa-filter"></i>
+            <span>产品分类</span>
+        </div>
+        <div class="category-filters">
+            <button class="category-btn active" data-category="all">
+                <i class="fas fa-th-large"></i>
+                全部产品
+            </button>
+            <button class="category-btn" data-category="temperature">
+                <i class="fas fa-thermometer-half"></i>
+                温度传感器
+            </button>
+            <button class="category-btn" data-category="pressure">
+                <i class="fas fa-tachometer-alt"></i>
+                压力传感器
+            </button>
+            <button class="category-btn" data-category="humidity">
+                <i class="fas fa-tint"></i>
+                湿度传感器
+            </button>
+            <button class="category-btn" data-category="displacement">
+                <i class="fas fa-ruler"></i>
+                位移传感器
+            </button>
+            <button class="category-btn" data-category="optical">
+                <i class="fas fa-lightbulb"></i>
+                光学传感器
+            </button>
+            <button class="category-btn" data-category="gas">
+                <i class="fas fa-vial"></i>
+                气体传感器
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- ====== 搜索和排序控制 ====== -->
+<section class="product-controls">
+    <div class="container controls-container">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="搜索传感器产品...">
+            <button id="searchBtn">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+        <div class="sort-options">
+            <span class="sort-label">排序方式:</span>
+            <select class="sort-select" id="sortSelect">
+                <option value="featured">推荐排序</option>
+                <option value="newest">最新产品</option>
+                <option value="price-low">价格从低到高</option>
+                <option value="price-high">价格从高到低</option>
+                <option value="name">名称排序</option>
+            </select>
+        </div>
+    </div>
+</section>
+
+<!-- ====== 产品展示网格 ====== -->
+<main class="product-showcase">
+    <div class="container">
+        <div class="product-grid" id="productGrid">
+            <!-- 产品卡片将通过JavaScript动态生成 -->
+        </div>
+    </div>
+</main>
+
+<!-- ====== 产品详情模态框 ====== -->
+<div class="product-modal" id="productModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalProductTitle">产品名称</h2>
+            <button class="modal-close" id="modalClose">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="modal-image">
+                <img id="modalProductImage" src="" alt="产品图片">
+            </div>
+            <div class="modal-details">
+                <h3>产品规格</h3>
+                <ul class="modal-specs" id="modalProductSpecs">
+                    <!-- 规格将通过JavaScript动态生成 -->
+                </ul>
+                <div class="modal-actions">
+                    <button class="btn-quote" id="btnGetQuote">
+                        <i class="fas fa-file-alt"></i>
+                        获取报价
+                    </button>
+                    <button class="btn-view" id="btnContact">
+                        <i class="fas fa-envelope"></i>
+                        联系销售
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ====== 页脚 ====== -->
+<footer class="product-footer-section">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>关于我们</h3>
+                <p>专注于高精度传感器研发与制造，为客户提供可靠的测量解决方案。致力于成为全球领先的传感器供应商。</p>
+            </div>
+            <div class="footer-column">
+                <h3>产品分类</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> 温度传感器</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> 压力传感器</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> 湿度传感器</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> 位移传感器</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> 光学传感器</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> 气体传感器</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>技术支持</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> 技术文档</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> 应用案例</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> 常见问题</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> 下载中心</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> 技术论坛</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>联系我们</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> 江苏省南京市江宁区传感器产业园8号</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> 025-8888-6666</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> sales@precision-sensor.com</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> 周一至周五 9:00-18:00</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 高精度传感器科技有限公司 版权所有 苏ICP备12345678号</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // 产品数据
+    const products = [
+        {
+            id: 1,
+            name: "高精度温度传感器 TS-2000",
+            category: "temperature",
+            description: "采用铂电阻元件，实现-50°C到300°C的宽范围高精度温度测量，适用于工业自动化、环境监测等场景。",
+            image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            badge: "featured",
+            specs: [
+                { label: "测量范围", value: "-50°C 到 300°C" },
+                { label: "精度", value: "±0.1°C" },
+                { label: "响应时间", value: "＜1秒" },
+                { label: "输出信号", value: "4-20mA / 0-10V / RS485" },
+                { label: "防护等级", value: "IP67" },
+                { label: "工作温度", value: "-40°C 到 85°C" }
+            ],
+            price: 1280,
+            unit: "元/个"
+        },
+        {
+            id: 2,
+            name: "数字压力传感器 PS-500",
+            category: "pressure",
+            description: "适用于液体和气体压力测量，具有高稳定性和抗干扰能力，广泛应用于液压系统、工业控制等领域。",
+            image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            badge: "new",
+            specs: [
+                { label: "测量范围", value: "0-100MPa" },
+                { label: "精度", value: "±0.25% FS" },
+                { label: "过载能力", value: "150% FS" },
+                { label: "介质兼容性", value: "多种液体和气体" },
+                { label: "长期稳定性", value: "＜0.1%/年" },
+                { label: "输出", value: "RS485 / 4-20mA" }
+            ],
+            price: 1850,
+            unit: "元/个"
+        },
+        {
+            id: 3,
+            name: "温湿度一体传感器 THS-100",
+            category: "humidity",
+            description: "同时测量温度和湿度，数字信号输出，抗干扰能力强，适用于农业、仓储、HVAC系统等。",
+            image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            badge: "hot",
+            specs: [
+                { label: "温度范围", value: "-40°C 到 85°C" },
+                { label: "湿度范围", value: "0-100% RH" },
+                { label: "精度", value: "±2% RH, ±0.3°C" },
+                { label: "温度补偿", value: "自动" },
+                { label: "响应时间", value: "＜10秒" },
+                { label: "接口", value: "I2C / Modbus" }
+            ],
+            price: 950,
+            unit: "元/个"
+        },
+        {
+            id: 4,
+            name: "激光位移传感器 LDS-300",
+            category: "displacement",
+            description: "非接触式高精度位移测量，适用于精密机械、自动化设备、机器人等应用场景。",
+            image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            badge: "featured",
+            specs: [
+                { label: "测量范围", value: "0-500mm" },
+                { label: "分辨率", value: "0.01mm" },
+                { label: "线性度", value: "±0.1%" },
+                { label: "采样频率", value: "1kHz" },
+                { label: "激光类型", value: "Class 2" },
+                { label: "工作温度", value: "-20°C 到 70°C" }
+            ],
+            price: 3200,
+            unit: "元/个"
+        },
+        {
+            id: 5,
+            name: "红外光学传感器 OS-800",
+            category: "optical",
+            description: "用于检测物体存在、颜色识别、距离测量等光学应用，检测精度高，响应速度快。",
+            image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            badge: "new",
+            specs: [
+                { label: "检测距离", value: "0-2米" },
+                { label: "响应时间", value: "＜10ms" },
+                { label: "光源", value: "红外/可见光" },
+                { label: "输出", value: "NPN/PNP开关量" },
+                { label: "防护等级", value: "IP65" },
+                { label: "工作电压", value: "12-24V DC" }
+            ],
+            price: 680,
+            unit: "元/个"
+        },
+        {
+            id: 6,
+            name: "多气体检测传感器 GS-600",
+            category: "gas",
+            description: "同时检测多种有毒有害气体，适用于环境监测、工业安全等领域，实时监控预警。",
+            image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            badge: "featured",
+            specs: [
+                { label: "检测气体", value: "CO、CO2、SO2、NOx等" },
+                { label: "测量范围", value: "0-1000ppm" },
+                { label: "精度", value: "±5%" },
+                { label: "预热时间", value: "＜30秒" },
+                { label: "使用寿命", value: "＞2年" },
+                { label: "输出", value: "4-20mA / RS485" }
+            ],
+            price: 2450,
+            unit: "元/个"
+        },
+        {
+            id: 7,
+            name: "微型压力传感器 MPS-50",
+            category: "pressure",
+            description: "小型化设计，适用于空间受限的应用场景，保持高精度和稳定性。",
+            image: "https://images.unsplash.com/photo-158109479432

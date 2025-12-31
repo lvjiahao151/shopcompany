@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>产品数据接口 - 威博瑞传感器</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        pre {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+<h1>产品数据接口</h1>
+<p>这是一个模拟的产品数据接口，返回JSON格式的产品信息。</p>
+
+<h2>接口地址：</h2>
+<p><code>/api/products</code></p>
+
+<h2>返回数据示例：</h2>
+<pre id="json-data">
+{
+    "success": true,
+    "message": "产品数据获取成功",
+    "data": {
+        "categories": [
+            {
+                "id": 1,
+                "name": "温度传感器芯片",
+                "description": "高精度温度传感芯片，支持多种接口协议",
+                "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                "icon": "fas fa-thermometer-half",
+                "docs": "datasheet_temp.pdf",
+                "link": "temperature-sensors.html"
+            },
+            {
+                "id": 2,
+                "name": "温湿度传感器芯片",
+                "description": "集成温度和湿度检测的复合传感器芯片",
+                "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                "icon": "fas fa-tint",
+                "docs": "datasheet_temp_humidity.pdf",
+                "link": "humidity-sensors.html"
+            },
+            {
+                "id": 3,
+                "name": "接口芯片",
+                "description": "多种通信接口转换芯片",
+                "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                "icon": "fas fa-plug",
+                "docs": "datasheet_interface.pdf",
+                "link": "interface-chips.html"
+            },
+            {
+                "id": 4,
+                "name": "存储+认证",
+                "description": "安全存储和身份认证芯片",
+                "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                "icon": "fas fa-shield-alt",
+                "docs": "datasheet_security.pdf",
+                "link": "security-chips.html"
+            },
+            {
+                "id": 5,
+                "name": "信号调理产品",
+                "description": "信号放大、滤波和调理芯片",
+                "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                "icon": "fas fa-wave-square",
+                "docs": "datasheet_signal.pdf",
+                "link": "signal-conditioning.html"
+            },
+            {
+                "id": 6,
+                "name": "温度湿度压力传感器",
+                "description": "三合一复合传感器芯片",
+                "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                "icon": "fas fa-tachometer-alt",
+                "docs": "datasheet_combo.pdf",
+                "link": "combo-sensors.html"
+            }
+        ]
+    }
+}
+</pre>
+
+<script>
+    // 模拟JSON响应
+    const mockData = {
+        success: true,
+        message: "产品数据获取成功",
+        data: {
+            categories: [
+                {
+                    id: 1,
+                    name: "温度传感器芯片",
+                    description: "高精度温度传感芯片，支持多种接口协议",
+                    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                    icon: "fas fa-thermometer-half",
+                    docs: "datasheet_temp.pdf",
+                    link: "temperature-sensors.html"
+                },
+                {
+                    id: 2,
+                    name: "温湿度传感器芯片",
+                    description: "集成温度和湿度检测的复合传感器芯片",
+                    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                    icon: "fas fa-tint",
+                    docs: "datasheet_temp_humidity.pdf",
+                    link: "humidity-sensors.html"
+                },
+                {
+                    id: 3,
+                    name: "接口芯片",
+                    description: "多种通信接口转换芯片",
+                    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                    icon: "fas fa-plug",
+                    docs: "datasheet_interface.pdf",
+                    link: "interface-chips.html"
+                },
+                {
+                    id: 4,
+                    name: "存储+认证",
+                    description: "安全存储和身份认证芯片",
+                    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                    icon: "fas fa-shield-alt",
+                    docs: "datasheet_security.pdf",
+                    link: "security-chips.html"
+                },
+                {
+                    id: 5,
+                    name: "信号调理产品",
+                    description: "信号放大、滤波和调理芯片",
+                    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                    icon: "fas fa-wave-square",
+                    docs: "datasheet_signal.pdf",
+                    link: "signal-conditioning.html"
+                },
+                {
+                    id: 6,
+                    name: "温度湿度压力传感器",
+                    description: "三合一复合传感器芯片",
+                    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                    icon: "fas fa-tachometer-alt",
+                    docs: "datasheet_combo.pdf",
+                    link: "combo-sensors.html"
+                }
+            ]
+        }
+    };
+</script>
+</body>
+</html>

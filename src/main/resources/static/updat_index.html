@@ -1,0 +1,1321 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页 - 威博瑞中国官网 | 工业自动化传感器专家</title>
+    <meta name="description" content="威博瑞中国官网 - 专业的工业自动化传感器供应商，提供光纤、光电、激光、颜色、激光位移、接触式位移、接近、区域、安全光栅、静电消除器等产品">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 重置样式和基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul, ol {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* 顶部导航栏 */
+        .top-bar {
+            background-color: #f5f5f5;
+            padding: 8px 0;
+            font-size: 13px;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .language-selector {
+            display: flex;
+            align-items: center;
+        }
+
+        .language-selector i {
+            margin-right: 5px;
+            color: #0066cc;
+        }
+
+        .language-selector select {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 13px;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .top-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .top-links a {
+            margin-left: 15px;
+            color: #666;
+            transition: color 0.3s;
+        }
+
+        .top-links a:hover {
+            color: #0066cc;
+        }
+
+        .phone-number {
+            display: flex;
+            align-items: center;
+            margin-left: 20px;
+            color: #0066cc;
+            font-weight: bold;
+        }
+
+        .phone-number i {
+            margin-right: 5px;
+        }
+
+        /* 主导航栏 */
+        .main-nav {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .main-menu {
+            display: flex;
+            flex-grow: 1;
+            justify-content: center;
+        }
+
+        .menu-item {
+            position: relative;
+            margin: 0 12px;
+        }
+
+        .menu-item > a {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            font-weight: 500;
+            color: #333;
+            transition: color 0.3s;
+        }
+
+        .menu-item > a:hover {
+            color: #0066cc;
+        }
+
+        .menu-item > a i {
+            margin-left: 5px;
+            font-size: 12px;
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover > a i {
+            transform: rotate(180deg);
+        }
+
+        /* 下拉菜单 */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #fff;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            min-width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .menu-item:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu ul {
+            padding: 15px 0;
+        }
+
+        .dropdown-menu li {
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .dropdown-menu li:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 20px;
+            color: #555;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: #f8f9fa;
+            color: #0066cc;
+            padding-left: 25px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+            width: 220px;
+        }
+
+        .search-box input {
+            flex-grow: 1;
+            border: none;
+            padding: 8px 12px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-box button {
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .search-box button:hover {
+            background-color: #0052a3;
+        }
+
+        /* 轮播图 */
+        .slider {
+            position: relative;
+            height: 460px;
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.8s ease;
+            height: 100%;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 80px;
+            background: linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
+        }
+
+        .slide-text {
+            color: white;
+            max-width: 600px;
+        }
+
+        .slide-text h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .slide-text p {
+            font-size: 18px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .slide-btn {
+            display: inline-block;
+            background-color: #0066cc;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .slide-btn:hover {
+            background-color: #0052a3;
+        }
+
+        .slider-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .slider-dots {
+            display: flex;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.5);
+            margin: 0 6px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .slider-dot.active {
+            background-color: white;
+        }
+
+        /* 产品分类 */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #0066cc;
+        }
+
+        .section-title h2 {
+            font-size: 28px;
+            color: #222;
+            font-weight: 700;
+        }
+
+        .section-title a {
+            color: #0066cc;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .section-title a:hover {
+            color: #0052a3;
+        }
+
+        .product-categories {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .category-item {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .category-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .category-item a {
+            display: block;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        .category-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .category-item p {
+            font-weight: 600;
+            color: #333;
+            font-size: 16px;
+        }
+
+        /* 新产品 */
+        .new-products {
+            margin-bottom: 60px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .product-item {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-image img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: 600;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .product-link {
+            display: inline-block;
+            color: #0066cc;
+            font-weight: 500;
+            margin-top: 10px;
+            transition: color 0.3s;
+        }
+
+        .product-link:hover {
+            color: #0052a3;
+        }
+
+        /* 内容区域 */
+        .content-area {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .main-content {
+            flex: 3;
+        }
+
+        .sidebar {
+            flex: 1;
+        }
+
+        .news-section, .knowledge-section, .case-section {
+            margin-bottom: 40px;
+        }
+
+        .news-list {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .news-item {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.3s;
+        }
+
+        .news-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+        }
+
+        .news-date {
+            display: inline-block;
+            background-color: #0066cc;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .news-title {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .news-summary {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .knowledge-grid, .case-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .knowledge-item, .case-item {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .knowledge-item:hover, .case-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .knowledge-item img, .case-item img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .knowledge-item h3, .case-item h3 {
+            padding: 15px;
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* 侧边栏 */
+        .sidebar-ad {
+            margin-bottom: 25px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .sidebar-ad img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* 页脚 */
+        .footer {
+            background-color: #222;
+            color: #aaa;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: #0066cc;
+            font-size: 18px;
+            width: 20px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: 14px;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            width: auto;
+            filter: brightness(0) invert(1);
+        }
+
+        .copyright p {
+            margin-bottom: 5px;
+        }
+
+        .certification a {
+            color: #aaa;
+            margin-right: 15px;
+            font-size: 13px;
+            transition: color 0.3s;
+        }
+
+        .certification a:hover {
+            color: white;
+        }
+
+        /* 侧边工具栏 */
+        .side-tools {
+            position: fixed;
+            right: 20px;
+            bottom: 30px;
+            z-index: 999;
+        }
+
+        .tool-item {
+            width: 50px;
+            height: 50px;
+            background-color: #0066cc;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .tool-item:hover {
+            background-color: #0052a3;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .product-categories {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .product-categories {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content-area {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .top-links {
+                margin-top: 10px;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .main-menu {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 15px;
+            }
+
+            .menu-item {
+                margin: 0;
+                border-bottom: 1px solid #eee;
+            }
+
+            .menu-item:last-child {
+                border-bottom: none;
+            }
+
+            .menu-item > a {
+                padding: 15px 0;
+            }
+
+            .search-box {
+                width: 100%;
+                margin-top: 15px;
+            }
+
+            .slide-content {
+                padding: 0 30px;
+            }
+
+            .slide-text h2 {
+                font-size: 28px;
+            }
+
+            .slide-text p {
+                font-size: 16px;
+            }
+
+            .product-categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .knowledge-grid, .case-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .product-categories {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .knowledge-grid, .case-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-logo {
+                margin-bottom: 15px;
+            }
+
+            .certification {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- 顶部栏 -->
+<div class="top-bar">
+    <div class="container top-bar-content">
+        <div class="language-selector">
+            <i class="fas fa-globe"></i>
+            <select>
+                <option>中国：中文</option>
+                <option>UK：English</option>
+                <option>Deutschland: Deutsch</option>
+            </select>
+        </div>
+        <div class="top-links">
+            <a href="javascript:void(0);">我的威博瑞</a>
+            <a href="javascript:void(0);">登录</a>
+            <a href="javascript:void(0);">注册</a>
+            <div class="phone-number">
+                <i class="fas fa-phone-alt"></i>
+                <span>4007-167-167</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 主导航 -->
+<header class="main-nav">
+    <div class="container nav-container">
+        <div class="logo">
+            <a href="index.html">
+                <img src="https://via.placeholder.com/150x50/0066CC/FFFFFF?text=威博瑞" alt="威博瑞中国官网">
+            </a>
+        </div>
+
+        <nav class="main-menu">
+            <div class="menu-item">
+                <a href="products.html">产品 <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <ul>
+                        <li><a href="fiber-sensors.html">光纤传感器</a></li>
+                        <li><a href="photoelectric-sensors.html">光电传感器</a></li>
+                        <li><a href="color-sensors.html">颜色传感器</a></li>
+                        <li><a href="laser-sensors.html">激光传感器</a></li>
+                        <li><a href="proximity-sensors.html">接近传感器</a></li>
+                        <li><a href="displacement-sensors.html">位移传感器</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="menu-item">
+                <a href="solutions.html">解决方案 <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <ul>
+                        <li><a href="industry-cases.html">行业案例</a></li>
+                        <li><a href="application-cases.html">应用案例</a></li>
+                        <li><a href="product-cases.html">产品案例</a></li>
+                        <li><a href="knowledge-base.html">知识库</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="menu-item">
+                <a href="downloads.html">下载 <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <ul>
+                        <li><a href="catalogs.html">产品目录</a></li>
+                        <li><a href="technical-guides.html">技术指南</a></li>
+                        <li><a href="cad-data.html">CAD数据</a></li>
+                        <li><a href="manuals.html">手册</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="menu-item">
+                <a href="services.html">服务 <i class="fas fa-chevron-down"></i></a>
+            </div>
+            <div class="menu-item">
+                <a href="about.html">公司信息 <i class="fas fa-chevron-down"></i></a>
+            </div>
+            <div class="menu-item">
+                <a href="careers.html">人才招聘</a>
+            </div>
+            <div class="menu-item">
+                <a href="contact.html">联系我们</a>
+            </div>
+        </nav>
+
+        <div class="search-box">
+            <input type="text" placeholder="搜索产品或型号">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+</header>
+
+<!-- 轮播图 -->
+<section class="slider">
+    <div class="slides">
+        <div class="slide active">
+            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="工业自动化传感器">
+            <div class="slide-content">
+                <div class="slide-text">
+                    <h2>工业自动化传感器专家</h2>
+                    <p>威博瑞提供高质量的光纤、光电、激光、位移传感器等产品，广泛应用于电子、汽车、机械等行业。</p>
+                    <a href="products.html" class="slide-btn">查看产品</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="激光位移传感器">
+            <div class="slide-content">
+                <div class="slide-text">
+                    <h2>高精度激光位移传感器</h2>
+                    <p>最新推出的激光位移传感器，测量精度达到微米级，适用于精密制造和质量控制。</p>
+                    <a href="laser-displacement.html" class="slide-btn">了解更多</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="静电消除器">
+            <div class="slide-content">
+                <div class="slide-text">
+                    <h2>高效静电消除解决方案</h2>
+                    <p>威博瑞静电消除器可有效去除生产过程中的静电，提高产品质量和生产安全。</p>
+                    <a href="static-eliminators.html" class="slide-btn">查看方案</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slider-controls">
+        <div class="slider-dots">
+            <div class="slider-dot active" data-slide="0"></div>
+            <div class="slider-dot" data-slide="1"></div>
+            <div class="slider-dot" data-slide="2"></div>
+        </div>
+    </div>
+</section>
+
+<!-- 主要内容 -->
+<main class="container">
+    <!-- 产品分类 -->
+    <section class="product-section">
+        <div class="section-title">
+            <h2>产品信息</h2>
+            <a href="products.html">更多 &gt;&gt;</a>
+        </div>
+        <div class="product-categories">
+            <div class="category-item">
+                <a href="fiber-sensors.html">
+                    <img src="https://via.placeholder.com/80x80/0066CC/FFFFFF?text=F" alt="光纤传感器">
+                    <p>光纤传感器</p>
+                </a>
+            </div>
+            <div class="category-item">
+                <a href="photoelectric-sensors.html">
+                    <img src="https://via.placeholder.com/80x80/0066CC/FFFFFF?text=P" alt="光电传感器">
+                    <p>光电传感器</p>
+                </a>
+            </div>
+            <div class="category-item">
+                <a href="color-sensors.html">
+                    <img src="https://via.placeholder.com/80x80/0066CC/FFFFFF?text=C" alt="颜色传感器">
+                    <p>颜色传感器</p>
+                </a>
+            </div>
+            <div class="category-item">
+                <a href="laser-sensors.html">
+                    <img src="https://via.placeholder.com/80x80/0066CC/FFFFFF?text=L" alt="激光传感器">
+                    <p>激光传感器</p>
+                </a>
+            </div>
+            <div class="category-item">
+                <a href="proximity-sensors.html">
+                    <img src="https://via.placeholder.com/80x80/0066CC/FFFFFF?text=PR" alt="接近传感器">
+                    <p>接近传感器</p>
+                </a>
+            </div>
+            <div class="category-item">
+                <a href="safety-sensors.html">
+                    <img src="https://via.placeholder.com/80x80/0066CC/FFFFFF?text=S" alt="安全光栅">
+                    <p>安全光栅</p>
+                </a>
+            </div>
+            <div class="category-item">
+                <a href="displacement-sensors.html">
+                    <img src="https://via.placeholder.com/80x80/0066CC/FFFFFF?text=D" alt="位移传感器">
+                    <p>位移传感器</p>
+                </a>
+            </div>
+            <div class="category-item">
+                <a href="static-eliminators.html">
+                    <img src="https://via.placeholder.com/80x80/0066CC/FFFFFF?text=SE" alt="静电消除器">
+                    <p>静电消除器</p>
+                </a>
+            </div>
+            <div class="category-item">
+                <a href="ultrasonic-sensors.html">
+                    <img src="https://via.placeholder.com/80x80/0066CC/FFFFFF?text=U" alt="超声波传感器">
+                    <p>超声波传感器</p>
+                </a>
+            </div>
+            <div class="category-item">
+                <a href="temperature-sensors.html">
+                    <img src="https://via.placeholder.com/80x80/0066CC/FFFFFF?text=T" alt="温度传感器">
+                    <p>温度传感器</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 新产品 -->
+    <section class="new-products">
+        <div class="section-title">
+            <h2>新产品</h2>
+            <a href="new-products.html">更多 &gt;&gt;</a>
+        </div>
+        <div class="products-grid">
+            <div class="product-item">
+                <div class="product-image">
+                    <img src="https://via.placeholder.com/150x120/0066CC/FFFFFF?text=LA-W" alt="白光颜色传感器">
+                </div>
+                <div class="product-info">
+                    <h3>数字显示型 白光颜色传感器 LA-W系列</h3>
+                    <p>新一代白光颜色传感器，具有高精度和稳定性，适用于颜色识别和质量控制。</p>
+                    <a href="la-w-sensor.html" class="product-link">了解更多 &gt;</a>
+                </div>
+            </div>
+            <div class="product-item">
+                <div class="product-image">
+                    <img src="https://via.placeholder.com/150x120/0066CC/FFFFFF?text=LS-H" alt="激光位移传感器">
+                </div>
+                <div class="product-info">
+                    <h3>CMOS型 激光位移传感器 LS-H系列</h3>
+                    <p>采用CMOS技术的高精度激光位移传感器，测量范围广，响应速度快。</p>
+                    <a href="ls-h-sensor.html" class="product-link">了解更多 &gt;</a>
+                </div>
+            </div>
+            <div class="product-item">
+                <div class="product-image">
+                    <img src="https://via.placeholder.com/150x120/0066CC/FFFFFF?text=SK-L" alt="静电消除器">
+                </div>
+                <div class="product-info">
+                    <h3>高频型离子风枪 静电消除器 SK-L系列</h3>
+                    <p>高效静电消除方案，适用于电子、半导体等对静电敏感的生产环境。</p>
+                    <a href="sk-l-eliminator.html" class="product-link">了解更多 &gt;</a>
+                </div>
+            </div>
+            <div class="product-item">
+                <div class="product-image">
+                    <img src="https://via.placeholder.com/150x120/0066CC/FFFFFF?text=BR-R" alt="条码读取器">
+                </div>
+                <div class="product-info">
+                    <h3>高精度型 条码读取器 BR-R系列</h3>
+                    <p>快速准确的条码读取器，支持多种条码格式，适用于物流和生产线。</p>
+                    <a href="br-r-reader.html" class="product-link">了解更多 &gt;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 内容区域 -->
+    <div class="content-area">
+        <div class="main-content">
+            <!-- 新闻与活动 -->
+            <section class="news-section">
+                <div class="section-title">
+                    <h2>新闻与活动</h2>
+                    <a href="news.html">更多 &gt;&gt;</a>
+                </div>
+                <div class="news-list">
+                    <div class="news-item">
+                        <div class="news-date">2024年7月30日</div>
+                        <div class="news-title">关于威博瑞SENPUM传感器产品直销渠道的通告</div>
+                        <div class="news-summary">为更好地服务客户，威博瑞传感器产品将全面采用直销模式，确保产品质量和售后服务。</div>
+                    </div>
+                    <div class="news-item">
+                        <div class="news-date">2024年6月15日</div>
+                        <div class="news-title">威博瑞参加2024上海工业自动化展</div>
+                        <div class="news-summary">威博瑞将携最新传感器产品和技术亮相2024上海工业自动化展，展位号：E5馆 A12。</div>
+                    </div>
+                    <div class="news-item">
+                        <div class="news-date">2024年5月20日</div>
+                        <div class="news-title">威博瑞推出新一代激光位移传感器</div>
+                        <div class="news-summary">全新LS-H系列激光位移传感器，精度提升30%，响应速度更快，适用于更广泛的应用场景。</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 知识库 -->
+            <section class="knowledge-section">
+                <div class="section-title">
+                    <h2>知识库</h2>
+                    <a href="knowledge-base.html">更多 &gt;&gt;</a>
+                </div>
+                <div class="knowledge-grid">
+                    <div class="knowledge-item">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="颜色传感器原理">
+                        <h3>颜色传感器原理与应用</h3>
+                    </div>
+                    <div class="knowledge-item">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="超声波传感器">
+                        <h3>超声波传感器技术指南</h3>
+                    </div>
+                    <div class="knowledge-item">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="精密接触传感器">
+                        <h3>精密接触传感器选型手册</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 行业案例 -->
+            <section class="case-section">
+                <div class="section-title">
+                    <h2>行业案例</h2>
+                    <a href="industry-cases.html">更多 &gt;&gt;</a>
+                </div>
+                <div class="case-grid">
+                    <div class="case-item">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="汽车行业">
+                        <h3>汽车行业传感器解决方案</h3>
+                    </div>
+                    <div class="case-item">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="电子半导体">
+                        <h3>电子半导体检测应用</h3>
+                    </div>
+                    <div class="case-item">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="新能源">
+                        <h3>新能源动力电池检测</h3>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-ad">
+                <a href="price-inquiry.html">
+                    <img src="https://via.placeholder.com/300x200/0066CC/FFFFFF?text=价格垂询" alt="价格垂询">
+                </a>
+            </div>
+            <div class="sidebar-ad">
+                <a href="online-consultation.html">
+                    <img src="https://via.placeholder.com/300x200/0066CC/FFFFFF?text=在线咨询" alt="在线咨询">
+                </a>
+            </div>
+            <div class="sidebar-ad">
+                <a href="material-request.html">
+                    <img src="https://via.placeholder.com/300x200/0066CC/FFFFFF?text=资料索取" alt="资料索取">
+                </a>
+            </div>
+            <div class="sidebar-ad">
+                <a href="exhibition.html">
+                    <img src="https://via.placeholder.com/300x200/0066CC/FFFFFF?text=展会信息" alt="展会信息">
+                </a>
+            </div>
+            <div class="sidebar-ad">
+                <a href="sample-testing.html">
+                    <img src="https://via.placeholder.com/300x200/0066CC/FFFFFF?text=样机测试" alt="样机测试">
+                </a>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>产品分类</h3>
+                <ul class="footer-links">
+                    <li><a href="fiber-sensors.html">光纤传感器</a></li>
+                    <li><a href="photoelectric-sensors.html">光电传感器</a></li>
+                    <li><a href="laser-sensors.html">激光传感器</a></li>
+                    <li><a href="color-sensors.html">颜色传感器</a></li>
+                    <li><a href="displacement-sensors.html">位移传感器</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>解决方案</h3>
+                <ul class="footer-links">
+                    <li><a href="industry-cases.html">行业案例</a></li>
+                    <li><a href="application-cases.html">应用案例</a></li>
+                    <li><a href="product-cases.html">产品案例</a></li>
+                    <li><a href="knowledge-base.html">知识库</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>服务支持</h3>
+                <ul class="footer-links">
+                    <li><a href="online-consultation.html">在线咨询</a></li>
+                    <li><a href="sample-testing.html">样机测试</a></li>
+                    <li><a href="price-inquiry.html">价格垂询</a></li>
+                    <li><a href="material-request.html">资料索取</a></li>
+                    <li><a href="after-sales.html">售后服务</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>联系我们</h3>
+                <ul class="contact-info">
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        <span>4007-167-167</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <span>0755-83330055</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span>info@senpum.com</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>深圳市南山区南新路阳光科创中心A座2905室</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-logo">
+                <img src="https://via.placeholder.com/150x40/FFFFFF/0066CC?text=威博瑞" alt="威博瑞传感器">
+            </div>
+            <div class="copyright">
+                <p>©Copyright © 2021 深圳威博瑞电气有限公司版权所有</p>
+                <div class="certification">
+                    <a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备16120534号-2</a>
+                    <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=44030502001756" target="_blank">粤公网安备44030502001756号</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- 侧边工具栏 -->
+<div class="side-tools">
+    <div class="tool-item" id="online-consult">
+        <i class="fas fa-comments"></i>
+    </div>
+    <div class="tool-item" id="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+</div>
+
+<script>
+    // 轮播图功能
+    document.addEventListener('DOMContentLoaded', function() {
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+        const slideCount = slides.length;
+
+        // 初始化轮播
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            if (index >= slideCount) currentSlide = 0;
+            else if (index < 0) currentSlide = slideCount - 1;
+            else currentSlide = index;
+
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        // 点击圆点切换
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+
+        // 自动轮播
+        let slideInterval = setInterval(() => {
+            showSlide(currentSlide + 1);
+        }, 5000);
+
+        // 鼠标悬停时停止自动轮播
+        const slider = document.querySelector('.slider');
+        slider.addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+        });
+
+        slider.addEventListener('mouseleave', () => {
+            slideInterval = setInterval(() => {
+                showSlide(currentSlide + 1);
+            }, 5000);
+        });
+
+        // 返回顶部功能
+        const backToTop = document.getElementById('back-to-top');
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 在线咨询
+        const onlineConsult = document.getElementById('online-consult');
+        onlineConsult.addEventListener('click', () => {
+            alert('在线咨询功能即将开启，敬请期待！');
+        });
+
+        // 导航菜单响应式调整
+        function adjustMenu() {
+            const mainMenu = document.querySelector('.main-menu');
+            const navContainer = document.querySelector('.nav-container');
+
+            if (window.innerWidth <= 768) {
+                // 移动端样式
+                if (!mainMenu.classList.contains('mobile-ready')) {
+                    mainMenu.classList.add('mobile-ready');
+                }
+            } else {
+                // 桌面端样式
+                if (mainMenu.classList.contains('mobile-ready')) {
+                    mainMenu.classList.remove('mobile-ready');
+                }
+            }
+        }
+
+        // 初始调整
+        adjustMenu();
+
+        // 窗口大小变化时调整
+        window.addEventListener('resize', adjustMenu);
+    });
+</script>
+</body>
+</html>

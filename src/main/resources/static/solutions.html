@@ -1,0 +1,285 @@
+<!-- solutions.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>解决方案管理 - 传感器管理系统</title>
+    <!-- 样式文件 -->
+</head>
+<body>
+<div class="admin-container">
+    <!-- 侧边栏 -->
+    <aside class="admin-sidebar">
+        <!-- 侧边栏内容 -->
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="admin-main">
+        <!-- 头部 -->
+        <header class="admin-header">
+            <h1 id="currentPageTitle">解决方案管理</h1>
+            <!-- 其他头部内容 -->
+        </header>
+
+        <!-- 解决方案页面 -->
+        <div id="solutionsPage" class="page-content">
+            <div class="page-header">
+                <h2>解决方案列表</h2>
+                <button class="btn btn-success" onclick="openAddSolutionModal()">
+                    <i class="fas fa-plus"></i> 添加解决方案
+                </button>
+            </div>
+
+            <!-- 搜索栏 -->
+            <div class="search-bar">
+                <div class="search-input">
+                    <input type="text"
+                           id="solutionsSearch"
+                           placeholder="搜索解决方案..."
+                           onkeyup="searchSolutions()">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+
+            <!-- 解决方案表格 -->
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>解决方案名称</th>
+                        <th>关联产品</th>
+                        <th>排序</th>
+                        <th>创建时间</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                    </thead>
+                    <tbody id="solutionsList">
+                    <!-- 数据将通过JavaScript动态加载 -->
+                    <tr id="solutionsLoading">
+                        <td colspan="7">
+                            <div class="loading-row">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <span>加载中...</span>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 分页 -->
+            <div class="pagination" id="solutionsPagination">
+                <div class="pagination-info">
+                    <span>显示</span>
+                    <span id="solutionsStartItem">1</span>
+                    <span>-</span>
+                    <span id="solutionsEndItem">10</span>
+                    <span>条，共</span>
+                    <span id="solutionsTotalItems">0</span>
+                    <span>条</span>
+                </div>
+                <div class="pagination-controls">
+                    <button class="btn-prev solutions-btn-prev" onclick="solutionsPrevPage()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="page-numbers" id="solutionsPageNumbers">
+                        <!-- 页码按钮动态生成 -->
+                    </div>
+                    <button class="btn-next solutions-btn-next" onclick="solutionsNextPage()">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="page-info" id="solutionsPageInfo">
+                    第 1 页，共 1 页
+                </div>
+            </div>
+        </div>
+
+        <!-- 其他页面内容 -->
+    </main>
+</div>
+
+<!-- 解决方案模态框 -->
+<div id="solutionModal" class="modal">
+    <div class="modal-content modal-lg">
+        <div class="modal-header">
+            <h2 id="solutionModalTitle">添加解决方案</h2>
+            <button class="close-modal" onclick="closeSolutionModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="solutionForm">
+                <input type="hidden" id="solutionId">
+
+                <div class="form-group">
+                    <label for="solutionTitle">解决方案标题 *</label>
+                    <input type="text" id="solutionTitle" class="form-control" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="solutionProduct">关联产品</label>
+                        <select id="solutionProduct" class="form-control">
+                            <!-- 产品选项动态生成 -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="solutionOrder">排序</label>
+                        <input type="number" id="solutionOrder" class="form-control" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="solutionStatus">状态</label>
+                        <select id="solutionStatus" class="form-control">
+                            <option value="1">启用</option>
+                            <option value="0">禁用</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="solutionSummary">方案摘要</label>
+                    <textarea id="solutionSummary" class="form-control" rows="3"
+                              placeholder="简要描述解决方案的内容和特点"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>封面图片</label>
+                    <div class="image-upload-area">
+                        <div class="file-upload-area" onclick="triggerSolutionCoverUpload()">
+                            <div id="solutionCoverPreview" class="image-preview">
+                                <i class="fas fa-image"></i>
+                            </div>
+                            <input type="file" id="solutionCoverUpload"
+                                   accept="image/*"
+                                   style="display: none"
+                                   onchange="handleCoverImageSelect(event)">
+                            <button type="button" class="btn btn-danger btn-sm"
+                                    style="display: none"
+                                    onclick="removeCoverImage()">
+                                <i class="fas fa-trash"></i> 移除
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="solutionContent">详细内容 *</label>
+                    <div class="editor-toolbar">
+                        <button type="button" class="editor-format-btn" data-command="bold">
+                            <i class="fas fa-bold"></i>
+                        </button>
+                        <button type="button" class="editor-format-btn" data-command="italic">
+                            <i class="fas fa-italic"></i>
+                        </button>
+                        <button type="button" class="editor-format-btn" data-command="underline">
+                            <i class="fas fa-underline"></i>
+                        </button>
+                        <button type="button" class="editor-format-btn" onclick="insertHeading()">
+                            <i class="fas fa-heading"></i>
+                        </button>
+                        <button type="button" class="editor-format-btn" onclick="insertList('unordered')">
+                            <i class="fas fa-list-ul"></i>
+                        </button>
+                        <button type="button" class="editor-format-btn" onclick="insertList('ordered')">
+                            <i class="fas fa-list-ol"></i>
+                        </button>
+                        <button type="button" class="editor-format-btn" onclick="insertLink()">
+                            <i class="fas fa-link"></i>
+                        </button>
+                        <button type="button" class="editor-format-btn" onclick="openImageUploadModal()">
+                            <i class="fas fa-image"></i>
+                        </button>
+                        <button type="button" class="editor-format-btn" onclick="clearFormatting()">
+                            <i class="fas fa-eraser"></i>
+                        </button>
+                    </div>
+                    <div id="solutionContent"
+                         class="editor-content"
+                         contenteditable="true"
+                         oninput="updateCharCount()">
+                        <p>请输入解决方案详细内容...</p>
+                    </div>
+                    <div class="char-count">
+                        字符数: <span id="contentCharCount">0</span>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeSolutionModal()">取消</button>
+            <button class="btn btn-success" onclick="saveSolution()" id="saveSolutionBtn">
+                <span class="btn-text" id="saveSolutionBtnText">保存</span>
+                <span class="btn-loading" id="saveSolutionBtnLoading" style="display: none">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- 图片上传模态框 -->
+<div id="imageUploadModal" class="modal">
+    <div class="modal-content modal-sm">
+        <div class="modal-header">
+            <h2>插入图片</h2>
+            <button class="close-modal" onclick="closeImageUploadModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="contentImageUpload">选择图片</label>
+                <input type="file"
+                       id="contentImageUpload"
+                       class="form-control"
+                       accept="image/*"
+                       onchange="handleContentImageSelect(event)">
+            </div>
+
+            <div id="contentImagePreviewContainer" style="display: none; margin: 15px 0;">
+                <div id="contentImagePreview" class="image-preview">
+                    <!-- 图片预览 -->
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="imageAltText">图片描述</label>
+                <input type="text"
+                       id="imageAltText"
+                       class="form-control"
+                       placeholder="请输入图片描述文字">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeImageUploadModal()">取消</button>
+            <button class="btn btn-primary" onclick="insertImageToEditor()">插入图片</button>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript文件 -->
+<script src="js/config.js"></script>
+<script src="js/utils/utils.js"></script>
+<script src="js/utils/dom.js"></script>
+<script src="js/utils/formatter.js"></script>
+
+<script src="js/models/solution.model.js"></script>
+
+<script src="js/services/api.js"></script>
+<script src="js/services/message.service.js"></script>
+<script src="js/services/product.service.js"></script>
+<script src="js/services/solution.service.js"></script>
+
+<script src="js/views/solution.view.js"></script>
+<script src="js/views/modal.view.js"></script>
+
+<script src="js/controllers/solution.controller.js"></script>
+<script src="js/controllers/modal.controller.js"></script>
+
+<script src="js/app.js"></script>
+</body>
+</html>
